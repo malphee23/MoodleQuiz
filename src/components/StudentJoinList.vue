@@ -14,7 +14,6 @@ defineProps({
                 {{ student.num }}. {{ student.name }}<br>
             </div>
         </div>
-        <my-button class="btn-start">Начать тест -></my-button>
     </div>
 </template>
 

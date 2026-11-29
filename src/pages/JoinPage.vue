@@ -4,32 +4,14 @@ import { ref } from 'vue';
 import JoinBlock from '@/components/JoinBlock.vue';
 import StudentJoinList from '@/components/StudentJoinList.vue';
 import QuizHeader from '@/components/QuizHeader.vue';
+import { useStudentStore } from '@/stores/studentStore';
 
-const students = [
-    { num: 1, name: 'Вася' },
-    { num: 2, name: 'Петя' },
-    { num: 3, name: 'Коля' },
-    { num: 4, name: 'Дима' },
-    { num: 5, name: 'Иннокентий' },
-    { num: 6, name: 'Кульбитринерий' },
-    { num: 7, name: 'Ира' },
-    { num: 8, name: 'Лера' },
-    { num: 9, name: 'Вася' },
-    { num: 10, name: 'Петя' },
-    { num: 11, name: 'Коля' },
-    { num: 12, name: 'Дима' },
-    { num: 13, name: 'Иннокентий' },
-    { num: 14, name: 'Кульбитринерий' },
-    { num: 15, name: 'Ира' },
-    { num: 16, name: 'Лера' },
-]
-
-const testName = ref('Бинарное древо поиска')
+const studentStore = useStudentStore()
 </script>
 
 <template>
     <div class="main">
-        <quiz-header :test-name="testName"></quiz-header>
+        <quiz-header :test-name="studentStore.testName"></quiz-header>
 
         <div class="top-section">
             <div class="join-call">
@@ -38,7 +20,7 @@ const testName = ref('Бинарное древо поиска')
 
             <div class="joined-student-status">
                 <div class="joined-student-status-counter">
-                    {{ students.length }}
+                    {{ studentStore.students.length }}
                 </div>
                 <div class="joined-student-status-text">
                     студентов подключились
@@ -48,7 +30,10 @@ const testName = ref('Бинарное древо поиска')
 
         <div class="join-page">
             <join-block></join-block>
-            <student-join-list :students="students"></student-join-list>
+            <div>
+                <student-join-list :students="studentStore.students"></student-join-list>
+                <my-button @click="$router.push('/connect')" class="btn-start">Начать тест -></my-button>
+            </div>
         </div>
     </div>
 

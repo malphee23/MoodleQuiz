@@ -9,8 +9,6 @@ defineProps({
         default: () => []
     },
 })
-
-
 </script>
 
 <template>
@@ -31,9 +29,13 @@ defineProps({
 .select {
     width: 100%;
     min-width: 50px;
-    padding: 10px 15px;
-    box-sizing: border-box;
-    border: none;
-    border-radius: 8px;
+    padding: 15px 20px;
+
+    color: var(--text-color );
+    font-size: 1rem;
+
+    background-color: var(--back-color);
+    border: solid 1px var(--border-color);
+    border-radius: 12px;
 }
 </style>

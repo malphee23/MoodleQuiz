@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import JoinPage from '@/pages/JoinPage.vue'
 import StudentLobbyPage from '@/pages/StudentLobbyPage.vue'
 import StudentInviteCodePage from '@/pages/StudentInviteCodePage.vue'
+import StudentProfilePage from '@/pages/StudentProfilePage.vue'
 
 const routes = [
   {
@@ -21,9 +22,15 @@ const routes = [
   },
 
   {
+    path: '/session/:id/profile',
+    component: StudentProfilePage
+  },
+
+  {
     path: '/session/:id/lobby',
     component: StudentLobbyPage,
   },
+
 ]
 
 const router = createRouter({

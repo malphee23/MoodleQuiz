@@ -1,16 +1,30 @@
 <script setup>
 import QuizHeader from '@/components/QuizHeader.vue';
+import { useStudentStore } from '@/stores/studentStore';
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 
-const testName = ref('Бинарное древо поиска')
+const router = useRouter()
+
+const studentStore = useStudentStore()
 
 const slotsQuantity = ref(4)
 const inviteCode = ref('')
+const error = ref('')
+
+function joinQuiz() {
+    if (inviteCode.value === '1111') {
+        router.push('/session/1/profile')
+    } 
+    else {
+        error.value = "Неверный код для подключения"
+    }
+}
 </script>
 
 <template>
     <div class="page">
-        <quiz-header :test-name="testName"></quiz-header>
+        <quiz-header :test-name="studentStore.testName"></quiz-header>
         
         <div class="page-body">
             <div class="page-title">
@@ -27,8 +41,9 @@ const inviteCode = ref('')
                     <div class="text-under-code">
                         введите {{ slotsQuantity }} цифры
                     </div>
+                    <div class="error-element" v-if="error !== ''">Введен неверный код!</div>
 
-                    <my-button :disabled="inviteCode.length !== slotsQuantity">Продолжить</my-button>
+                    <my-button @click="joinQuiz" :disabled="inviteCode.length !== slotsQuantity">Продолжить</my-button>
                 </my-card>
             </div>
         </div>
@@ -89,6 +104,10 @@ const inviteCode = ref('')
     padding: 0;
     font-size: 1rem;
     color: rgba(244, 245, 233, 0.6)
+}
+
+.error-element {
+    color: red;
 }
 
 

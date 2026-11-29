@@ -1,9 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue';
 
-
-
-const name = ref()
 const selectedAnswer = ref('')
 
 const answers = [
