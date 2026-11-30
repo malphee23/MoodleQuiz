@@ -1,24 +1,38 @@
 <script setup>
+import { useStudentStore } from '@/stores/studentStore';
+import TestStatusBlock from '@/components/TestStatusBlock.vue';
+import StudentJoinList from '@/components/StudentJoinList.vue';
+import QuizHeader from '@/components/QuizHeader.vue';
+
 import { useRoute } from 'vue-router';
 
+const studentStore = useStudentStore()
 
-const route = useRoute()
-const sessionId = route.params.id
 </script>
 
 <template>
     <div>
-        <my-card class="card">
-            <my-button>{{ sessionId }}</my-button>
-        </my-card>
+        <quiz-header :test-name="studentStore.testName"></quiz-header>
+        <div class="page-body">
+            <test-status-block class="test-status-block"></test-status-block>
+            <student-join-list :students="studentStore.students" class="student-join-list"></student-join-list>
+        </div>
 
     </div>
 </template>
 
 <style scoped>
-.card {
+.page-body {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    height: 100dvh;
+}
+
+.test-status-block {
+    padding: 10px 0;
+}
+
+.student-join-list {
+    flex: 1;
 }
 </style>

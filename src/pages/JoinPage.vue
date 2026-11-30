@@ -30,7 +30,7 @@ const studentStore = useStudentStore()
 
         <div class="join-page">
             <join-block></join-block>
-            <div>
+            <div class="student-column">
                 <student-join-list :students="studentStore.students"></student-join-list>
                 <my-button @click="$router.push('/connect')" class="btn-start">Начать тест -></my-button>
             </div>
@@ -40,7 +40,6 @@ const studentStore = useStudentStore()
 </template>
 
 <style scoped>
-
 header {
     display: flex;
     align-items: center;
@@ -49,25 +48,29 @@ header {
     padding-bottom: 20px;
 }
 
-.logo {
-    color: var(--system-color);
-    font-size: 1.5rem;
-}
-
-.quiz-number {
-    color: var(--text-color);
-
+.main {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding: 16px 24px 24px;
+    overflow: hidden;
 }
 
 .top-section {
     display: flex;
     justify-content: space-between;
-    color: var(--text-color);
     align-items: baseline;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin: 16px 0;
+
+    color: var(--text-color);
 }
 
 .join-call {
-    font-size: 4vw;
+    font-size: clamp(1.5rem, 3.5vw, 3rem);
+    font-weight: 500;
 }
 
 .joined-student-status {
@@ -76,12 +79,13 @@ header {
 }
 
 .joined-student-status-counter {
-    font-size: 5vw;
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
     color: var(--system-color);
+    font-weight: 500;
 }
 
 .joined-student-status-text {
-    font-size: 2vw;
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
     padding-left: 1vw;
 }
 
@@ -90,11 +94,30 @@ header {
     grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
     gap: 24px;
     padding: 1vw 0;
+    min-height: 0;
+}
+
+.student-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
 }
 
 @media (max-width: 64rem) {
+    .main {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+        padding: 12px 16px 24px;
+    }
+
     .join-page {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .student-column :deep(.student-list) {
+        max-height: 45vh;
     }
 }
 </style>

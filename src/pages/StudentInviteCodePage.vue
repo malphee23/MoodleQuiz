@@ -14,8 +14,8 @@ const error = ref('')
 
 function joinQuiz() {
     if (inviteCode.value === '1111') {
-        router.push('/session/1/profile')
-    } 
+        router.push('/session/' + studentStore.testId + '/profile')
+    }
     else {
         error.value = "Неверный код для подключения"
     }
@@ -25,7 +25,7 @@ function joinQuiz() {
 <template>
     <div class="page">
         <quiz-header :test-name="studentStore.testName"></quiz-header>
-        
+
         <div class="page-body">
             <div class="page-title">
                 Присоединиться к тесту
@@ -36,7 +36,7 @@ function joinQuiz() {
                     <div class="code-call">
                         Код подключения
                     </div>
-                    
+
                     <my-code-input v-model="inviteCode" :slotsQuantity="slotsQuantity"></my-code-input>
                     <div class="text-under-code">
                         введите {{ slotsQuantity }} цифры
@@ -47,7 +47,7 @@ function joinQuiz() {
                 </my-card>
             </div>
         </div>
-        
+
     </div>
 </template>
 
@@ -55,59 +55,59 @@ function joinQuiz() {
 .page {
     display: flex;
     flex-direction: column;
-    position: relative;
     min-height: 100dvh;
+    padding: 0 16px 24px;
 }
 
 .page-body {
     display: flex;
     flex-direction: column;
     flex: 1;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
 .page-title {
     color: var(--text-color);
-    font-size: 1.8rem;
-    padding: 5vw 0;
-    margin-top: 50px;
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    margin-top: clamp(24px, 5vh, 50px);
+    margin-bottom: 16px;
 }
 
 .code-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     align-items: stretch;
 
-    min-height: 100px;
-
-    gap: 5vw;
-    padding: clamp(16px, 3vw, 24px);
+    gap: clamp(16px, 3vw, 24px);
+    padding: clamp(20px, 4vw, 32px);
 }
 
 .code-body {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
     width: 100%;
-    max-width: 500px;
 }
 
 .code-call {
-    font-size: 2rem;
+    font-size: clamp(1.3rem, 3.5vw, 1.75rem);
     color: var(--text-color);
+    text-align: center;
 }
 
 .text-under-code {
     align-self: center;
-    padding: 0;
     font-size: 1rem;
     color: rgba(244, 245, 233, 0.6)
 }
 
 .error-element {
-    color: red;
+    color: var(--text-error-color);
+    text-align: center;
+    font-size: 1rem;
 }
 
 

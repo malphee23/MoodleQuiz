@@ -1,8 +1,8 @@
-import { defineStore } from "pinia";
-import { computed, ref } from "vue";
+import { defineStore } from 'pinia'
+import { computed, ref } from 'vue'
 
 export const useStudentStore = defineStore('students', () => {
-    const students = ref([
+  const students = ref([
     { num: 1, group: 'АСУб-23-2', name: 'Вася', connected: false },
     { num: 2, group: 'АСУб-23-2', name: 'Петя', connected: false },
     { num: 3, group: 'АСУб-23-2', name: 'Коля', connected: false },
@@ -19,32 +19,36 @@ export const useStudentStore = defineStore('students', () => {
     { num: 14, group: 'АСУб-23-2', name: 'Денис', connected: false },
     { num: 15, group: 'АСУб-23-2', name: 'Полина', connected: false },
     { num: 16, group: 'АСУб-23-2', name: 'Апостол', connected: false },
-    ])
+  ])
 
-    const testName = ref('Бинарное древо поиска')
+  const testName = ref('Бинарное древо поиска')
 
-    const groups = computed(() => {
-        return [... new Set(
-            students.value.map(student => student.group)
-        )].map(group => ({
-            value: group,
-            name: group
-        }))
-    })
+  const testId = ref(Math.trunc(Math.random() * 100000))
 
-    const connectedStudents = computed(() => {
-        return students.value.filter(student => student.connected)
-    })
+  const status = ref(1) // "Ожидаем начало тестирования"
 
-    const notConnectedStudent = computed(() => {
-        return students.value.filter(student => !student.connected)
-    })
-    
-    return {
-        students,
-        testName,
-        groups,
-        connectedStudents,
-        notConnectedStudent,
-    }
+  const groups = computed(() => {
+    return [...new Set(students.value.map((student) => student.group))].map((group) => ({
+      value: group,
+      name: group,
+    }))
+  })
+
+  const connectedStudents = computed(() => {
+    return students.value.filter((student) => student.connected)
+  })
+
+  const notConnectedStudent = computed(() => {
+    return students.value.filter((student) => !student.connected)
+  })
+
+  return {
+    students,
+    testName,
+    testId,
+    status,
+    groups,
+    connectedStudents,
+    notConnectedStudent,
+  }
 })

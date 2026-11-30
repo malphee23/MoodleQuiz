@@ -8,11 +8,9 @@ defineProps({
 </script>
 
 <template>
-    <div>
-        <div class="student-list">
-            <div v-for="student in students" class="student-list-item">
-                {{ student.num }}. {{ student.name }}<br>
-            </div>
+    <div class="student-list">
+        <div v-for="student in students" class="student-list-item">
+            {{ student.num }}. {{ student.name }}<br>
         </div>
     </div>
 </template>
@@ -24,7 +22,8 @@ defineProps({
     gap: 10px;
     padding-right: 1vw;
 
-    max-height: 36vw;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--border-color) var(--cards-color);
